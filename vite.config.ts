@@ -47,6 +47,7 @@ function hashSafeResolver(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/HCI/' : '/',
   plugins: [hashSafeResolver(), react(), tailwindcss()],
   build: {
     rollupOptions: {
